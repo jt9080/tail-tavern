@@ -1,26 +1,200 @@
 @import "tailwindcss";
 
+/* Cozy 16-bit RPG theme — warm dog-treat palette, cocoa ink */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --biscuit: #f3e3bf; /* page background */
+  --parchment: #fff8e9; /* panels / windows */
+  --cocoa: #4a3628; /* ink: text + borders */
+  --fawn: #9a7e5f; /* muted text, adopted */
+  --kibble: #e8873a; /* primary accent */
+  --leaf: #6fa04c; /* available */
+  --sky: #5f9ec9; /* male */
+  --blossom: #d9738f; /* female */
+  --brick: #bE5a50; /* delete / errors */
+  --tan: #d9bf8f; /* hard shadows on biscuit */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-biscuit: var(--biscuit);
+  --color-parchment: var(--parchment);
+  --color-cocoa: var(--cocoa);
+  --color-fawn: var(--fawn);
+  --color-kibble: var(--kibble);
+  --color-leaf: var(--leaf);
+  --color-sky: var(--sky);
+  --color-blossom: var(--blossom);
+  --color-brick: var(--brick);
+  --color-tan: var(--tan);
+  --font-display: var(--font-pixelify), monospace;
+  --font-body: var(--font-dotgothic), monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--biscuit);
+  /* faint checkerboard, like an RPG overworld tile */
+  background-image: conic-gradient(
+    rgba(74, 54, 40, 0.045) 25%,
+    transparent 25% 50%,
+    rgba(74, 54, 40, 0.045) 50% 75%,
+    transparent 75%
+  );
+  background-size: 32px 32px;
+  color: var(--cocoa);
+  font-family: var(--font-body), monospace;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+::selection {
+  background: var(--kibble);
+  color: var(--parchment);
+}
+
+:focus-visible {
+  outline: 3px dashed var(--kibble);
+  outline-offset: 2px;
+}
+
+/* RPG dialog window: cocoa border, inner white ring, solid tan drop */
+.window {
+  background: var(--parchment);
+  border: 3px solid var(--cocoa);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.9),
+    5px 5px 0 var(--tan);
+}
+
+/* Keycap button: presses straight down */
+.btn-key {
+  font-family: var(--font-display), monospace;
+  font-weight: 600;
+  border: 3px solid var(--cocoa);
+  border-radius: 10px;
+  box-shadow: 0 4px 0 var(--cocoa);
+  transition:
+    transform 70ms steps(2),
+    box-shadow 70ms steps(2);
+}
+.btn-key:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.btn-key:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--cocoa);
+}
+.btn-key:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Trotting pixel dog: 2-frame gait + slow traverse */
+.dog-legs-a {
+  animation: dog-gait 0.5s steps(1) infinite;
+}
+.dog-legs-b {
+  animation: dog-gait 0.5s steps(1) infinite reverse;
+}
+@keyframes dog-gait {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.dog-walk {
+  animation: dog-walk 30s linear infinite;
+}
+@keyframes dog-walk {
+  from {
+    transform: translateX(-64px);
+  }
+  to {
+    transform: translateX(calc(100vw + 64px));
+  }
+}
+/* Puppy trails the header dog by a couple seconds */
+.dog-walk-puppy {
+  animation: dog-walk 30s linear infinite;
+  animation-delay: 2.2s;
+  transform: translateX(-64px); /* offscreen until its run starts */
+}
+
+/* Cards pop onto the board one by one */
+.pop-in {
+  animation: pop-in 0.35s steps(4) backwards;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Pixel heart floats up from a hovered card's photo */
+.heart-pop {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  color: var(--blossom);
+  font-size: 26px;
+  text-shadow: 2px 2px 0 var(--cocoa);
+  opacity: 0;
+  pointer-events: none;
+}
+.group:hover .heart-pop {
+  animation: heart-float 0.9s steps(6) forwards;
+}
+@keyframes heart-float {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dog-walk,
+  .dog-legs-a,
+  .dog-legs-b,
+  .pop-in,
+  .group:hover .heart-pop {
+    animation: none;
+  }
+  .dog-walk {
+    left: auto;
+    right: 8rem;
+  }
+  .dog-walk-puppy {
+    display: none;
+  }
+  .dog-legs-b {
+    opacity: 0;
+  }
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-body), monospace;
+  font-size: 19px;
+}
+select option {
+  background: var(--parchment);
+  color: var(--cocoa);
 }
