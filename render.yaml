@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: tail-tavern
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: DATABASE_URL
+        value: file:./prisma/dev.db
