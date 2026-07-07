@@ -3,6 +3,11 @@
 A little dog-adoption board with a cozy 16-bit RPG look — the tavern where you
 recruit your next companion. Built as a CRUD learning project.
 
+**🌐 Live demo:** [tail-tavern.onrender.com](https://tail-tavern.onrender.com/)
+
+> Hosted on Render's free tier — the first load may take ~50s while the instance
+> wakes from sleep, and the database re-seeds on each deploy.
+
 ## Features
 
 - Photo-card board of adoptable dogs with status badges (available / pending / adopted)
