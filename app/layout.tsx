@@ -34,10 +34,10 @@ export default function RootLayout({
         <header className="relative overflow-hidden border-b-4 border-cocoa bg-parchment">
           <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
             <Link href="/" className="flex items-baseline gap-3">
-              <span className="font-display text-2xl font-bold tracking-wide">
+              <span className="font-display text-2xl font-bold tracking-wide sm:text-3xl">
                 Tail Tavern
               </span>
-              <span className="hidden text-sm text-fawn sm:inline">
+              <span className="text-sm text-fawn">
                 adoption board
               </span>
             </Link>

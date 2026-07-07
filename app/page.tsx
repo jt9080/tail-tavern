@@ -55,16 +55,25 @@ export default async function HomePage({
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-10">
-      <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
-        <h1 className="font-display text-3xl font-bold">
+      <div className="mb-8">
+        <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-kibble">
+          🐾 Dog adoption board
+        </p>
+        <h1 className="mt-2 font-display text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
           Choose your companion
         </h1>
-        <p className="text-fawn">
-          {hasFilters
-            ? `${dogs.length} of ${total} shown`
-            : `${total} ${total === 1 ? "dog" : "dogs"}`}{" "}
-          · {homed} homed
+        <p className="mt-3 max-w-2xl text-fawn">
+          Every good dog at the tavern is waiting for a home. Meet the pack,
+          pick a favorite, and take your new best friend with you.
         </p>
+        {total > 0 && (
+          <p className="mt-5 inline-block rounded-full border-2 border-cocoa bg-parchment px-4 py-1 font-display text-sm text-cocoa">
+            {hasFilters
+              ? `${dogs.length} of ${total} shown`
+              : `${total} ${total === 1 ? "dog" : "dogs"} looking`}{" "}
+            · {homed} homed
+          </p>
+        )}
       </div>
 
       {total === 0 ? (
